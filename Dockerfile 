@@ -1,0 +1,11 @@
+FROM quay.io/astronomer/astro-runtime:10.0.0
+
+# 预下载 MiniLM 模型与 NLTK 资源
+RUN python - <<'PY'
+from sentence_transformers import SentenceTransformer
+import nltk
+for pkg in ["punkt", "stopwords"]:
+    nltk.download(pkg)
+# 预热并缓存轻量嵌入模型
+SentenceTransformer("all-MiniLM-L6-v2")
+PY

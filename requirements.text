@@ -1,0 +1,8 @@
+apache-airflow-providers-google>=12.0.0
+google-cloud-storage
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+umap-learn>=0.5.6
+nltk>=3.9
+sentence-transformers>=2.7.0
